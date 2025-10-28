@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professor Feedback Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; background: #f8fafc; }
+    form { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 20px; max-width: 640px; margin: auto; }
+    h1 { text-align: center; color: #2563eb; margin-bottom: 6px; }
+    .hint { color: #666; font-size: 13px; text-align: center; margin-bottom: 18px; }
+    .row { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], select, textarea {
+      width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    fieldset { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 16px 0; }
+    legend { font-weight: 700; padding: 0 6px; }
+    .rating { border: 1px dashed #ddd; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .rating-title { font-weight: 600; margin-bottom: 8px; }
+    .options { display: flex; gap: 10px; flex-wrap: wrap; }
+    .options label { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; }
+    .overall { text-align: center; }
+    .overall .options { justify-content: center; }
+    .actions { display: flex; gap: 10px; margin-top: 12px; justify-content: center; }
+    button { padding: 8px 14px; border: 0; border-radius: 8px; cursor: pointer; }
+    .primary { background: #2563eb; color: #fff; }
+    .primary:hover { background: #1e40af; transition: 0.3s; }
+    .secondary { background: #eee; }
+    .secondary:hover { background: #ddd; transition: 0.3s; }
+    .required { color: #c00; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <form action="#" method="post" novalidate>
+    <h1>Professor Feedback Form</h1>
+    <p class="hint">Please provide your honest feedback about the professor. Fields marked with * are mandatory.</p>
+
+    
+    <!-- Professor & Subject -->
+    <div class="row">
+      <label for="profName">Professor Name<span class="required">*</span></label>
+      <input type="text" id="profName" name="profName" placeholder required>
+    </div>
+
+    <div class="row">
+      <label for="department">Department<span class="required">*</span></label>
+      <input type="text" id="department" name="department" placeholder required>
+    </div>
+
+    <div class="row">
+      <label for="subject">Subject Name<span class="required">*</span></label>
+      <input type="text" id="subject" name="subject" placeholder required>
+    </div>
+
+    <div class="row">
+      <label for="studyYear">Year of Study<span class="required">*</span></label>
+      <select id="studyYear" name="studyYear" required>
+        <option value="" disabled selected>Select Year</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+    </div>
+
+    <!-- Ratings -->
+    <fieldset>
+      <legend>Rate the Professor’s Teaching Skills<span class="required">*</span></legend>
+      <p class="hint">Select one option for each criterion: Average, Good, Very Good, or Excellent.</p>
+
+      <div class="rating">
+        <div class="rating-title">Clarity of explanations</div>
+        <div class="options">
+          <label><input type="radio" name="clarity" value="Average" required> Average</label>
+          <label><input type="radio" name="clarity" value="Good"> Good</label>
+          <label><input type="radio" name="clarity" value="Very Good"> Very Good</label>
+          <label><input type="radio" name="clarity" value="Excellent"> Excellent</label>
+        </div>
+      </div>
+
+      <div class="rating">
+        <div class="rating-title">interaction with students</div>
+        <div class="options">
+          <label><input type="radio" name="engagement" value="Average" required> Average</label>
+          <label><input type="radio" name="engagement" value="Good"> Good</label>
+          <label><input type="radio" name="engagement" value="Very Good"> Very Good</label>
+          <label><input type="radio" name="engagement" value="Excellent"> Excellent</label>
+        </div>
+      </div>
+
+      <div class="rating">
+        <div class="rating-title">doubt solving</div>
+        <div class="options">
+          <label><input type="radio" name="punctuality" value="Average" required> Average</label>
+          <label><input type="radio" name="punctuality" value="Good"> Good</label>
+          <label><input type="radio" name="punctuality" value="Very Good"> Very Good</label>
+          <label><input type="radio" name="punctuality" value="Excellent"> Excellent</label>
+        </div>
+      </div>
+
+      <div class="rating">
+        <div class="rating-title">Quality of feedback and guidance</div>
+        <div class="options">
+          <label><input type="radio" name="feedbackQuality" value="Average" required> Average</label>
+          <label><input type="radio" name="feedbackQuality" value="Good"> Good</label>
+          <label><input type="radio" name="feedbackQuality" value="Very Good"> Very Good</label>
+          <label><input type="radio" name="feedbackQuality" value="Excellent"> Excellent</label>
+        </div>
+      </div>
+
+      <div class="rating overall">
+        <div class="rating-title">Overall teaching effectiveness</div>
+        <div class="options">
+          <label><input type="radio" name="overall" value="Average" required> Average</label>
+          <label><input type="radio" name="overall" value="Good"> Good</label>
+          <label><input type="radio" name="overall" value="Very Good"> Very Good</label>
+          <label><input type="radio" name="overall" value="Excellent"> Excellent</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Comments -->
+    <div class="row">
+      <label for="comments">Additional Comments (optional)</label>
+      <textarea id="comments" name="comments" placeholder="Write your suggestions or remarks..."></textarea>
+    </div>
+
+    <!-- Buttons -->
+    <div class="actions">
+      <button type="submit" class="primary">Submit Feedback</button>
+      <button type="reset" class="secondary">Reset</button>
+    </div>
+
+    <input type="hidden" name="formType" value="ProfessorFeedback">
+  </form>
+  <script>// server.js
+require('dotenv').config();
+const express = require('express');
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const helmet = require('helmet');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+
+const app = express();
+
+// Security & basics
+app.use(helmet());
+app.use(cors({
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : [/^http:\/\/localhost(:\d+)?$/],
+  credentials: false
+}));
+app.use(express.urlencoded({ extended: false })); // for HTML forms
+app.use(express.json({ limit: '256kb' }));        // for JSON
+const limiter = rateLimit({ windowMs: 60 * 1000, max: 120 });
+app.use(limiter);
+
+// Optional: serve your static index.html if you want backend to serve it
+if (process.env.SERVE_STATIC === 'true') {
+  app.use(express.static(path.join(__dirname, 'public')));
+}
+
+// SQLite setup
+const DB_FILE = process.env.DB_FILE || path.join(__dirname, 'feedback.sqlite');
+const db = new sqlite3.Database(DB_FILE);
+
+db.serialize(() => {
+  db.run(`
+    CREATE TABLE IF NOT EXISTS feedbacks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      created_at TEXT NOT NULL,
+      professor TEXT,
+      course TEXT,
+      semester TEXT,
+      ratings_json TEXT NOT NULL,
+      comments TEXT
+    )
+  `);
+});
+
+// Helpers
+const VALID_OPTIONS = new Set(['Average', 'Good', 'Very Good', 'Excellent']);
+
+function extractRatings(body) {
+  // Supports names like ratings[communication], ratings[knowledge], etc.
+  const ratings = {};
+  for (const key of Object.keys(body)) {
+    const m = key.match(/^ratings\[(.+)\]$/);
+    if (m) {
+      const criterion = m[1].trim();
+      const value = String(body[key]).trim();
+      if (VALID_OPTIONS.has(value) && criterion) {
+        ratings[criterion] = value;
+      }
+    }
+  }
+  // Also support flat names like rating_communication
+  for (const key of Object.keys(body)) {
+    const m = key.match(/^rating[_-](.+)$/i);
+    if (m && !ratings[m[1]]) {
+      const criterion = m[1].trim();
+      const value = String(body[key]).trim();
+      if (VALID_OPTIONS.has(value) && criterion) {
+        ratings[criterion] = value;
+      }
+    }
+  }
+  return ratings;
+}
+
+function sanitizeText(s, maxLen = 2000) {
+  if (!s) return null;
+  const v = String(s).replace(/\0/g, '').slice(0, maxLen);
+  return v.trim() ? v.trim() : null;
+}
+
+// Routes
+app.post('/api/feedback', (req, res) => {
+  const ratings = extractRatings(req.body);
+  const comments = sanitizeText(req.body.comments);
+  const professor = sanitizeText(req.body.professor, 200);
+  const course = sanitizeText(req.body.course, 200);
+  const semester = sanitizeText(req.body.semester, 100);
+
+  if (Object.keys(ratings).length === 0 && !comments) {
+    return res.status(400).json({
+      error: 'Provide at least one rating or a comment.'
+    });
+  }
+
+  const createdAt = new Date().toISOString();
+  const ratingsJson = JSON.stringify(ratings);
+
+  db.run(
+    `INSERT INTO feedbacks (created_at, professor, course, semester, ratings_json, comments)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [createdAt, professor, course, semester, ratingsJson, comments],
+    function (err) {
+      if (err) {
+        console.error('Insert error:', err);
+        return res.status(500).json({ error: 'Database insert failed.' });
+      }
+      return res.status(201).json({
+        id: this.lastID,
+        created_at: createdAt
+      });
+    }
+  );
+});
+
+app.get('/api/feedback', (req, res) => {
+  const limit = Math.min(parseInt(req.query.limit || '100', 10), 500);
+  const offset = Math.max(parseInt(req.query.offset || '0', 10), 0);
+
+  db.all(
+    `SELECT id, created_at, professor, course, semester, ratings_json, comments
+     FROM feedbacks
+     ORDER BY id DESC
+     LIMIT ? OFFSET ?`,
+    [limit, offset],
+    (err, rows) => {
+      if (err) {
+        console.error('Select error:', err);
+        return res.status(500).json({ error: 'Database query failed.' });
+      }
+      const data = rows.map(r => ({
+        id: r.id,
+        created_at: r.created_at,
+        professor: r.professor || null,
+        course: r.course || null,
+        semester: r.semester || null,
+        ratings: JSON.parse(r.ratings_json || '{}'),
+        comments: r.comments || null
+      }));
+      return res.json({ data, limit, offset });
+    }
+  );
+});
+
+app.get('/api/stats', (req, res) => {
+  db.all(
+    `SELECT ratings_json FROM feedbacks`,
+    [],
+    (err, rows) => {
+      if (err) {
+        console.error('Stats error:', err);
+        return res.status(500).json({ error: 'Database query failed.' });
+      }
+
+      const counts = {}; // { criterion: { 'Average': n, 'Good': n, ... } }
+      for (const row of rows) {
+        const ratings = JSON.parse(row.ratings_json || '{}');
+        for (const [criterion, value] of Object.entries(ratings)) {
+          if (!counts[criterion]) {
+            counts[criterion] = { Average: 0, Good: 0, 'Very Good': 0, Excellent: 0 };
+          }
+          if (VALID_OPTIONS.has(value)) {
+            counts[criterion][value] += 1;
+          }
+        }
+      }
+      return res.json({ counts });
+    }
+  );
+});
+
+// Health
+app.get('/health', (_req, res) => res.json({ ok: true }));
+
+const PORT = parseInt(process.env.PORT || '3000', 10);
+app.listen(PORT, () => {
+  console.log(`Server listening on http://localhost:${PORT}`);
+});
+</script>
+</body>
+</html>
